@@ -1,0 +1,10 @@
+{
+  "folders": [
+    { "name": "Casa Áurea (raíz)", "path": "." },
+    { "name": "frontend", "path": "frontend" },
+    { "name": "backend", "path": "backend" }
+  ],
+  "settings": {
+    "files.exclude": { "**/node_modules": true }
+  }
+}
