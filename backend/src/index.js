@@ -44,6 +44,10 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ message: 'Ocurrió un error en el servidor.' })
 })
 
-app.listen(env.port, () => {
-  console.log(`API escuchando en http://localhost:${env.port}`)
-})
+if (!process.env.VERCEL) {
+  app.listen(env.port, () => {
+    console.log(`API escuchando en http://localhost:${env.port}`)
+  })
+}
+
+export default app

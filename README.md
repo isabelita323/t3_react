@@ -49,7 +49,21 @@ Prueba la conexión a Neon en http://localhost:4000/api/health
 | GET    | /api/auth/me              | logueado | Usuario de la sesión                |
 | GET    | /api/admin/users          | admin    | Ejemplo de ruta solo para admin     |
 
-## Producción
-- Despliega `backend/` (Render, Railway, Fly.io…) con las mismas variables del `.env`.
-- Backend: `CORS_ORIGIN` = URL real del frontend.
-- Frontend: `VITE_API_URL` = URL real del backend.
+## Producción en Vercel
+
+Despliega el monorepo como **dos proyectos Vercel**, ambos conectados al mismo repositorio:
+
+1. **API**: crea un proyecto con Root Directory `backend`. Vercel detectará Express. Configura estas variables en Production (y también en Preview si vas a probar previews):
+   - `DATABASE_URL` → cadena de conexión de Neon.
+   - `JWT_SECRET` → secreto aleatorio largo; no reutilices el de desarrollo.
+   - `JWT_EXPIRES_IN` → `7d` (opcional).
+   - `CORS_ORIGIN` → origen exacto del frontend, por ejemplo `https://casa-aurea.vercel.app` (sin `/` final). Puedes separar varios orígenes con comas.
+2. **Frontend**: crea otro proyecto desde el mismo repositorio con Root Directory `frontend`. Vercel detectará Vite. Configura `VITE_API_URL` con el origen del proyecto de API, por ejemplo `https://casa-aurea-api.vercel.app` (sin `/api` ni `/` final).
+3. En Neon, ejecuta las migraciones y crea el administrador usando las variables seguras de `backend/.env`:
+   ```bash
+   npm run db:migrate
+   npm run db:seed-admin
+   ```
+4. Despliega primero la API y luego el frontend. Si cambias variables de entorno en Vercel, vuelve a desplegar el proyecto correspondiente.
+
+El frontend usa `http://localhost:4000` en desarrollo. En producción, `VITE_API_URL` debe apuntar al dominio de la API. No subas archivos `.env` ni pegues sus valores en el chat. La configuración de dos proyectos es necesaria en Vercel para este monorepo; no hace falta crear un `vercel.json` con una propiedad `services`.

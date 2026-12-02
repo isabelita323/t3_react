@@ -1,4 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000'
+const API_URL = (
+  import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:4000' : '')
+).replace(/\/+$/, '')
 const TOKEN_KEY = 'aurea_token'
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY)

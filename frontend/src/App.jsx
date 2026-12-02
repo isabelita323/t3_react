@@ -260,25 +260,6 @@ function App() {
           </div>
         </section>
 
-        <section className="newsletter-section">
-          <p className="eyebrow">UNA NOTA PARA TI</p>
-          <h2>Un poco de magia, <em>en tu correo.</em></h2>
-          <p>Novedades, favoritos y pequeños rituales para todos los días.</p>
-          <form
-            className="newsletter-form"
-            onSubmit={(event) => {
-              event.preventDefault()
-              setNotice('¡Gracias! Te avisaremos de las novedades.')
-              window.setTimeout(() => setNotice(''), 2600)
-              event.currentTarget.reset()
-            }}
-          >
-            <label className="visually-hidden" htmlFor="newsletter-email">Tu correo electrónico</label>
-            <input id="newsletter-email" type="email" placeholder="Tu correo electrónico" required />
-            <button type="submit" aria-label="Suscribirme">Suscribirme <span>↗</span></button>
-          </form>
-          <small>Al suscribirte aceptas recibir novedades de Casa Áurea.</small>
-        </section>
       </main>
       <Footer />
       {notice && <div className="toast" role="status">{notice}</div>}
@@ -287,11 +268,6 @@ function App() {
           items={cartItems}
           onClose={() => setCartOpen(false)}
           onRemove={removeFromCart}
-          onCheckout={() => {
-            setCartOpen(false)
-            setNotice('El checkout estará disponible próximamente.')
-            window.setTimeout(() => setNotice(''), 2600)
-          }}
         />
       )}
       {authMode && (

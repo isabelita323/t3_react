@@ -1,4 +1,4 @@
-function CartDrawer({ items, onClose, onRemove, onCheckout }) {
+function CartDrawer({ items, onClose, onRemove }) {
   const total = items.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
     0,
@@ -36,7 +36,6 @@ function CartDrawer({ items, onClose, onRemove, onCheckout }) {
             <div className="cart-summary">
               <p><span>Envío</span><span>Gratis</span></p>
               <p className="cart-total"><span>Total</span><strong>${total.toLocaleString('es-MX')} MXN</strong></p>
-              <button className="button button-dark" type="button" onClick={onCheckout}>Continuar <span>↗</span></button>
               <small>Prototipo: el pago aún no está conectado.</small>
             </div>
           </>
